@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigram | Sign Up & Join</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-wrapper">
+  <div class="auth-container">
+    <div class="auth-brand">
+      <a href="../index.html" class="logo">ANTIGRAM</a>
+      <span class="auth-pill">Join the Movement</span>
+    </div>
+
+    <h1>Create Your Account</h1>
+    <p>Join thousands of active citizens holding polluters accountable through community verified reports.</p>
+
+    <form id="signupForm" class="auth-form">
+      <div class="auth-input-group">
+        <label for="signupName">Full Name</label>
+        <input type="text" id="signupName" placeholder="e.g. Ramesh Patil" required>
+      </div>
+
+      <div class="auth-input-group">
+        <label for="signupEmail">Email Address</label>
+        <input type="email" id="signupEmail" placeholder="e.g. ramesh@example.com" required>
+      </div>
+
+      <div class="auth-input-group">
+        <label for="signupRole">Your Role</label>
+        <select id="signupRole" required>
+          <option value="Active Citizen">Active Citizen (Report & Vote)</option>
+          <option value="Community Validator">Community Validator (Verify Evidence)</option>
+          <option value="Student / Volunteer">Student / Volunteer (Join Drives)</option>
+          <option value="NGO / Environmental Officer">NGO / Environmental Officer</option>
+        </select>
+      </div>
+
+      <div class="auth-input-group">
+        <label for="signupPassword">Password</label>
+        <input type="password" id="signupPassword" placeholder="Create a strong password" required>
+      </div>
+
+      <button type="submit" class="btn-auth-submit">Create Free Account</button>
+    </form>
+
+    <div class="demo-login-box">
+      <span>Want to test quickly without filling form?</span>
+      <div class="demo-buttons">
+        <button type="button" class="btn-demo" onclick="demoLoginAs('citizen')">👤 Jump in as Citizen</button>
+        <button type="button" class="btn-demo" onclick="demoLoginAs('validator')">🔬 Jump in as Validator</button>
+      </div>
+    </div>
+
+    <div class="auth-footer">
+      <p>
+        Already have an account?
+        <a href="login.html" class="auth-link">Sign In</a>
+      </p>
+      <a href="../index.html" class="back-home">← Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<script src="../js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigram | Government Action & Complaint Tracker</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <a href="../index.html" class="logo">ANTIGRAM</a>
+      <span class="header-subtitle">Official Escalation & Resolution Pipeline</span>
+    </div>
+    <div class="header-right">
+      <a href="feed.html" class="nav-btn-link">📰 Feed</a>
+      <a href="chat.html" class="nav-btn-link">💬 Chat</a>
+      <a href="report.html" class="nav-btn-link">+ Report</a>
+      <a href="map.html" class="nav-btn-link">🗺️ Map</a>
+      <div id="sidebarUserSlot"></div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="tracker-page-wrapper">
+      <div class="tracker-header">
+        <span class="badge-pill">🏛️ Civic Accountability</span>
+        <h1>Government Action Tracker</h1>
+        <p>Follow the real-time status of environmental violations from citizen reporting through 100-vote community verification, official authority filing, and field resolution.</p>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="tracker-search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="trackerSearch" oninput="renderTracker()" placeholder="Search by Complaint ID (e.g. AG-2026-881), city, or violation type...">
+      </div>
+
+      <!-- Tracker Pipeline List -->
+      <div id="trackerList" class="tracker-list">
+        <!-- Rendered dynamically by script.js renderTracker() -->
+        <div class="loading-state">Loading complaints pipeline...</div>
+      </div>
+
+      <div class="tracker-faq-card">
+        <h3>How Does Antigram Escalation Work?</h3>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4>1. Threshold Verification</h4>
+            <p>Every report must reach 100 authentic community votes to prevent spam and ensure scientific/observational integrity.</p>
+          </div>
+          <div class="faq-item">
+            <h4>2. Structured Complaint</h4>
+            <p>Antigram formats photos, GPS timestamps, and observer notes into official RTI/MPCB complaint templates.</p>
+          </div>
+          <div class="faq-item">
+            <h4>3. Public Audit Trail</h4>
+            <p>Once submitted to the Pollution Control Board or Municipal Ward, tracking IDs remain publicly auditable until resolved.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-nav">
+    <a href="../index.html" class="mobile-nav-item">🏠<span>Home</span></a>
+    <a href="feed.html" class="mobile-nav-item">📰<span>Feed</span></a>
+    <a href="report.html" class="mobile-nav-item">📸<span>Report</span></a>
+    <a href="map.html" class="mobile-nav-item">🗺️<span>Map</span></a>
+    <a href="tracker.html" class="mobile-nav-item active">📋<span>Tracker</span></a>
+  </nav>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

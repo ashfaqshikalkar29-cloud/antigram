@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigram | Global Civic Chat & Govt Escalation</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- Top App Navigation Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <a href="../index.html" class="logo">ANTIGRAM</a>
+      <span class="header-subtitle">Real-Time Global Civic Chat & Whistleblower Feed</span>
+    </div>
+    <div class="header-right">
+      <a href="feed.html" class="nav-btn-link">📰 Feed</a>
+      <a href="map.html" class="nav-btn-link">🗺️ Map</a>
+      <a href="tracker.html" class="nav-btn-link">📋 Tracker</a>
+      <a href="chat.html" class="nav-btn-link active-nav-pill">💬 Civic Chat</a>
+      <div id="sidebarUserSlot"></div>
+    </div>
+  </header>
+
+  <main class="page-container chat-page-container">
+    <!-- Streamlined Header Banner -->
+    <div class="chat-banner-card">
+      <div class="chat-banner-text">
+        <span class="badge-pill pulse-badge">● Live Civic Network</span>
+        <h1>Global Civic Chat &amp; Government Escalation</h1>
+        <p>
+          Real-time collaborative channel for citizen pollution alerts and protected whistleblower intelligence.
+          Callouts reaching <strong style="color:var(--primary); font-weight:800;">5 verified citizen backers</strong> unlock formal statutory petitions to the Municipal Corporation &amp; Pollution Control Board.
+        </p>
+      </div>
+    </div>
+
+    <!-- Chat Composer with Sticky Ghost Mode Toggle -->
+    <div class="chat-composer-box" id="composerBox">
+      <!-- Sticky Ghost Mode Toggle Bar -->
+      <div class="ghost-mode-bar" id="ghostModeBar">
+        <div class="ghost-bar-left">
+          <div class="ghost-mode-icon" id="ghostIcon">👤</div>
+          <div>
+            <div class="ghost-mode-title-row">
+              <span class="ghost-mode-title">Identity Protection:</span>
+              <span class="ghost-badge-inactive" id="ghostBadge">Public Identity</span>
+            </div>
+            <p class="ghost-mode-sub" id="ghostSub">
+              Your real citizen name & validator badge will accompany this message.
+            </p>
+          </div>
+        </div>
+
+        <div class="ghost-toggle-controls">
+          <span class="ghost-toggle-label" id="ghostToggleLabel">Enable Ghost Mode</span>
+          <label class="switch switch-ghost">
+            <input type="checkbox" id="ghostModeCheckbox" onchange="toggleGhostModeUI(this.checked)">
+            <span class="slider slider-ghost"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Message Type Selector & Input Form -->
+      <form id="civicChatForm" class="chat-form" onsubmit="handleCivicChatSubmit(event)">
+        <div class="chat-type-tabs">
+          <button type="button" class="chat-type-btn active" id="tabGeneral" onclick="switchChatType('general')">
+            💬 General Discussion
+          </button>
+          <button type="button" class="chat-type-btn" id="tabCallout" onclick="switchChatType('callout')">
+            🚨 Pollution Callout <span class="tab-chip">Escalatable</span>
+          </button>
+        </div>
+
+        <!-- Conditional Callout Fields -->
+        <div id="calloutFields" class="callout-fields-row" style="display: none;">
+          <div class="form-group-chat">
+            <label for="chatCategory">Violation Category</label>
+            <select id="chatCategory">
+              <option value="Industrial Smoke">🌫️ Industrial Smoke & Chimney Fumes</option>
+              <option value="Illegal Dumping">🗑️ Illegal Waste Dumping & Landfill</option>
+              <option value="Water Waste">💧 Chemical Effluent & River Foam</option>
+              <option value="Air Pollution">💨 Severe Air Quality Spike (AQI > 300)</option>
+              <option value="Other">⚠️ Other Environmental Hazard</option>
+            </select>
+          </div>
+
+          <div class="form-group-chat">
+            <label for="chatLocation">Incident Location / Landmark</label>
+            <input type="text" id="chatLocation" placeholder="e.g., Bhosari MIDC Sector 7, Pune">
+          </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="textarea-wrap">
+          <textarea id="chatContent" rows="3" placeholder="Share environmental observations, report active violations, or discuss local AQI..." required></textarea>
+        </div>
+
+        <!-- Submit Bar -->
+        <div class="chat-submit-bar">
+          <span class="author-preview-text" id="authorPreviewText">
+            Posting publicly as <strong style="color:var(--primary);">Ananya Sharma</strong>
+          </span>
+
+          <button type="submit" class="btn-send-chat" id="btnSendChat">
+            🚀 Send Message
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Filter Pills (Cleaned up, no demo hints) -->
+    <div class="chat-filter-strip">
+      <div class="chat-filter-buttons">
+        <span class="filter-label">Filter:</span>
+        <button type="button" class="filter-pill active" onclick="filterCivicChat('all', this)">All Messages</button>
+        <button type="button" class="filter-pill" onclick="filterCivicChat('callout', this)">🚨 Callouts Only</button>
+        <button type="button" class="filter-pill" onclick="filterCivicChat('general', this)">💬 General</button>
+      </div>
+      <span class="live-network-indicator">● Active Civic Feed</span>
+    </div>
+
+    <!-- Live Messages Stream -->
+    <div id="civicChatList" class="civic-chat-list">
+      <!-- Populated dynamically by script.js -->
+    </div>
+
+    <!-- Subtle Footer with Demo Reset Link -->
+    <footer class="chat-page-footer">
+      <button type="button" class="btn-demo-reset" onclick="resetCivicChatDemo()" title="Restores original 5 sample messages with Bhosari callout at 4/5 backers">
+        ↺ Reset Demo State
+      </button>
+    </footer>
+  </main>
+
+  <!-- Government Escalation Modal Component -->
+  <div id="escalationModal" class="escalation-modal-overlay" style="display: none;">
+    <div class="escalation-modal-box">
+      <div class="modal-header-esc">
+        <div class="modal-title-left">
+          <span class="modal-icon">🏛️</span>
+          <div>
+            <h3>Government Escalation Dossier</h3>
+            <p>Official Statutory Grievance prepared for Municipal Corporation & State Pollution Board</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeEscalationModal()">✕</button>
+      </div>
+
+      <div class="modal-body-esc">
+        <div class="threshold-met-banner">
+          <span class="badge-pill" style="margin:0;">✓ Threshold Met</span>
+          <span id="modalBackerCountText"><strong>5 Verified Citizens</strong> have backed this issue</span>
+          <span class="ref-code" id="modalRefCode">Ref ID: ESC-AG-7821</span>
+        </div>
+
+        <div class="modal-summary-grid">
+          <div>
+            <span class="summary-label">VIOLATION CATEGORY</span>
+            <strong id="modalCategory" class="summary-val-green">Industrial Smoke</strong>
+          </div>
+          <div>
+            <span class="summary-label">GEOGRAPHIC LOCATION</span>
+            <strong id="modalLocation" class="summary-val">Bhosari MIDC Sector 7, Pune</strong>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <span class="summary-label">CITIZEN TESTIMONY</span>
+            <p id="modalTestimony" class="summary-testimony">
+              "Heavy particulate emissions billowing continuously from chimneys."
+            </p>
+          </div>
+        </div>
+
+        <div class="petition-preview-box">
+          <div class="petition-preview-header">
+            <span>OFFICIAL STATUTORY NOTICE DRAFT (ARTICLE 21 & POLLUTION CONTROL ACTS):</span>
+            <button type="button" id="btnCopyPetitionHeader" class="btn-copy-petition" onclick="copyPetitionText()">
+              📋 Copy Petition
+            </button>
+          </div>
+          <pre id="modalPetitionText" class="petition-pre"></pre>
+        </div>
+      </div>
+
+      <div class="modal-footer-esc">
+        <span class="modal-footer-hint" id="modalFooterHint">
+          Escalating assigns this petition to the public civic accountability queue.
+        </span>
+        <div class="modal-btn-group">
+          <button type="button" id="btnCopyPetitionFooter" class="btn-copy-sec" onclick="copyPetitionText()">Copy Text</button>
+          <button type="button" class="btn-escalate-dispatch" id="btnConfirmEscalate" onclick="confirmGovernmentEscalation()">
+            🚀 Dispatch to Authorities
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-nav">
+    <a href="../index.html" class="mobile-nav-item">🏠<span>Home</span></a>
+    <a href="feed.html" class="mobile-nav-item">📰<span>Feed</span></a>
+    <a href="report.html" class="mobile-nav-item">📸<span>Report</span></a>
+    <a href="chat.html" class="mobile-nav-item active">💬<span>Chat</span></a>
+    <a href="tracker.html" class="mobile-nav-item">📋<span>Tracker</span></a>
+  </nav>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

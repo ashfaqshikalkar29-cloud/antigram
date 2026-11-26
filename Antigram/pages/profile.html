@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigram | Citizen Profile & Impact</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <a href="../index.html" class="logo">ANTIGRAM</a>
+      <span class="header-subtitle">Citizen Environmental Portfolio</span>
+    </div>
+    <div class="header-right">
+      <a href="feed.html" class="nav-btn-link">📰 Feed</a>
+      <a href="chat.html" class="nav-btn-link">💬 Chat</a>
+      <a href="report.html" class="nav-btn-link">+ Report</a>
+      <a href="map.html" class="nav-btn-link">🗺️ Map</a>
+      <a href="tracker.html" class="nav-btn-link">📋 Tracker</a>
+      <div id="sidebarUserSlot"></div>
+    </div>
+  </header>
+
+  <main class="page-container" id="profilePageContainer">
+    <div class="profile-layout">
+      <!-- Profile Sidebar Card -->
+      <aside class="profile-card">
+        <div class="profile-avatar-large" id="profAvatar">🌱</div>
+        <h2 id="profName">Ananya Sharma</h2>
+        <span class="profile-badge-pill" id="profRole">Community Validator</span>
+        <p class="profile-email" id="profEmail">ananya.eco@antigram.org</p>
+
+        <div class="profile-stats-grid">
+          <div class="pstat-item">
+            <span class="pstat-value" id="profPoints">480</span>
+            <span class="pstat-label">Eco Points</span>
+          </div>
+          <div class="pstat-item">
+            <span class="pstat-value" id="profReportsCount">3</span>
+            <span class="pstat-label">Reports</span>
+          </div>
+          <div class="pstat-item">
+            <span class="pstat-value" id="profVotesCount">28</span>
+            <span class="pstat-label">Verifications</span>
+          </div>
+        </div>
+
+        <div class="profile-badges-section">
+          <h4>Earned Badges</h4>
+          <div class="badge-icons-row">
+            <span class="badge-tag" title="First Verified Report">🛡️ River Guardian</span>
+            <span class="badge-tag" title="10+ Verifications">🔬 Top Validator</span>
+            <span class="badge-tag" title="Joined Community Drive">🤝 Drive Volunteer</span>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <a href="report.html" class="cta-button" style="display:block; text-align:center; font-size:16px;">+ Submit New Incident</a>
+          <button onclick="logoutUser()" class="btn-logout-sidebar" style="width:100%; margin-top:15px; border-radius:12px; padding:12px;">Sign Out</button>
+        </div>
+      </aside>
+
+      <!-- Main Profile Activity -->
+      <section class="profile-main-content">
+        <div class="profile-section-header">
+          <h2>My Incident Reports & Tracked Cases</h2>
+          <p>Reports you have authored and their real-time verification status.</p>
+        </div>
+
+        <div id="profileUserReportsList" class="profile-reports-container">
+          <!-- Rendered dynamically by script.js -->
+        </div>
+
+        <div class="profile-impact-banner">
+          <div class="impact-text">
+            <h3>Your Civic Impact</h3>
+            <p>Through your reports and evidence verification, 2 municipal violation notices were served to industrial offenders in Maharashtra.</p>
+          </div>
+          <a href="campaigns.html" class="btn-action btn-verify" style="text-decoration:none;">Explore Campaigns</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-nav">
+    <a href="../index.html" class="mobile-nav-item">🏠<span>Home</span></a>
+    <a href="feed.html" class="mobile-nav-item">📰<span>Feed</span></a>
+    <a href="report.html" class="mobile-nav-item">📸<span>Report</span></a>
+    <a href="map.html" class="mobile-nav-item">🗺️<span>Map</span></a>
+    <a href="tracker.html" class="mobile-nav-item">📋<span>Tracker</span></a>
+  </nav>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

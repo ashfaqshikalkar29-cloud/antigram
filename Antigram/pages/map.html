@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigram | Pollution Map & Hotspots</title>
+  <link rel="stylesheet" href="../css/style.css">
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+  <!-- Top App Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <a href="../index.html" class="logo">ANTIGRAM</a>
+      <span class="header-subtitle">Interactive Geospatial Pollution Registry</span>
+    </div>
+    <div class="header-right">
+      <a href="feed.html" class="nav-btn-link">📰 Feed</a>
+      <a href="chat.html" class="nav-btn-link">💬 Chat</a>
+      <a href="report.html" class="nav-btn-link">+ Report</a>
+      <a href="tracker.html" class="nav-btn-link">📋 Tracker</a>
+      <div id="sidebarUserSlot"></div>
+    </div>
+  </header>
+
+  <main class="page-container map-page-container">
+    <div class="map-page-header">
+      <div class="map-title-wrap">
+        <h1>Geospatial Pollution Hotspots</h1>
+        <p>Live map displaying verified citizen reports and industrial violations across Maharashtra.</p>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="map-filters-bar">
+        <button class="map-filter-btn active" onclick="filterMapLayer('all', this)">
+          🌐 All Incidents
+        </button>
+        <button class="map-filter-btn" onclick="filterMapLayer('air', this)">
+          🌫️ Air Pollution
+        </button>
+        <button class="map-filter-btn" onclick="filterMapLayer('water', this)">
+          💧 Water Pollution
+        </button>
+        <button class="map-filter-btn" onclick="filterMapLayer('waste', this)">
+          🗑️ Waste & Dumping
+        </button>
+      </div>
+    </div>
+
+    <!-- Map Container -->
+    <div class="map-wrapper">
+      <div id="map"></div>
+
+      <!-- Map Legend Overlay -->
+      <div class="map-legend">
+        <h4>Incident Legend</h4>
+        <div class="legend-row">
+          <span class="legend-dot dot-air">🌫️</span>
+          <span>Air Pollution / Chimney Fumes</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-dot dot-water">💧</span>
+          <span>Water Effluent & Foam</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-dot dot-waste">🗑️</span>
+          <span>Illegal Dumping & Plastic</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-actions-footer">
+      <a href="feed.html" class="back-home">← Back to Community Feed</a>
+      <a href="report.html" class="cta-button" style="font-size:16px; padding:12px 24px;">📸 Report Incident at Your Location</a>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-nav">
+    <a href="../index.html" class="mobile-nav-item">🏠<span>Home</span></a>
+    <a href="feed.html" class="mobile-nav-item">📰<span>Feed</span></a>
+    <a href="report.html" class="mobile-nav-item">📸<span>Report</span></a>
+    <a href="map.html" class="mobile-nav-item active">🗺️<span>Map</span></a>
+    <a href="tracker.html" class="mobile-nav-item">📋<span>Tracker</span></a>
+  </nav>
+
+  <!-- Leaflet JavaScript -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="../js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigram | Community Environmental Campaigns</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <a href="../index.html" class="logo">ANTIGRAM</a>
+      <span class="header-subtitle">Citizen Environmental Action Drives</span>
+    </div>
+    <div class="header-right">
+      <a href="feed.html" class="nav-btn-link">📰 Feed</a>
+      <a href="chat.html" class="nav-btn-link">💬 Chat</a>
+      <a href="report.html" class="nav-btn-link">+ Report</a>
+      <a href="map.html" class="nav-btn-link">🗺️ Map</a>
+      <a href="tracker.html" class="nav-btn-link">📋 Tracker</a>
+      <div id="sidebarUserSlot"></div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="campaigns-page-wrapper">
+      <div class="campaigns-header">
+        <span class="badge-pill">🤝 Collective Action</span>
+        <h1>Community Environmental Drives</h1>
+        <p>Participate in volunteer cleanup initiatives, air quality monitoring drives, and waste segregation campaigns organized by grassroots groups.</p>
+      </div>
+
+      <!-- Campaigns List rendered by script.js -->
+      <div id="campaignsList" class="campaigns-grid">
+        <div class="loading-state">Loading upcoming drives...</div>
+      </div>
+
+      <div class="create-campaign-card">
+        <div class="create-camp-content">
+          <h3>Lead a Drive in Your Neighborhood</h3>
+          <p>Are you part of an environmental NGO, student chapter, or resident welfare association? Propose an action drive to mobilize Antigram community members.</p>
+        </div>
+        <button class="cta-button" onclick="showToast('Campaign proposal feature will open for community leaders soon!', 'info')">+ Propose a Drive</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-nav">
+    <a href="../index.html" class="mobile-nav-item">🏠<span>Home</span></a>
+    <a href="feed.html" class="mobile-nav-item">📰<span>Feed</span></a>
+    <a href="report.html" class="mobile-nav-item">📸<span>Report</span></a>
+    <a href="map.html" class="mobile-nav-item">🗺️<span>Map</span></a>
+    <a href="tracker.html" class="mobile-nav-item">📋<span>Tracker</span></a>
+  </nav>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

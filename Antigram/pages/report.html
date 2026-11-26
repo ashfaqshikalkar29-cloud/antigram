@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigram | Report Pollution</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <a href="../index.html" class="logo">ANTIGRAM</a>
+      <span class="header-subtitle">Citizen Action for Clean Planet</span>
+    </div>
+    <div class="header-right">
+      <a href="feed.html" class="nav-btn-link">📰 Feed</a>
+      <a href="chat.html" class="nav-btn-link">💬 Chat</a>
+      <a href="map.html" class="nav-btn-link">🗺️ Map</a>
+      <a href="tracker.html" class="nav-btn-link">📋 Tracker</a>
+      <div id="sidebarUserSlot"></div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <div class="report-page">
+      <div class="report-header">
+        <span class="badge-pill">📸 New Environmental Incident</span>
+        <h1>Report Pollution Evidence</h1>
+        <p>Upload verifiable photos or video of pollution. Once verified by 100 citizens, Antigram formats and escalates a structured complaint directly to the relevant municipal or state authority.</p>
+      </div>
+
+      <form class="report-form" id="reportForm">
+        <!-- Media Upload Section with Preview -->
+        <div class="form-group">
+          <label for="reportMedia">Upload Photo or Video Evidence</label>
+          <div class="file-dropzone" onclick="document.getElementById('reportMedia').click()">
+            <span class="dropzone-icon">📷</span>
+            <strong>Click to upload an image or video</strong>
+            <span class="dropzone-hint">Supports JPG, PNG, MP4 up to 25MB</span>
+          </div>
+          <input type="file" id="reportMedia" accept="image/*,video/*" style="display:none;">
+          <div id="imagePreviewContainer" class="image-preview-container" style="display:none;">
+            <img id="imagePreview" src="" alt="Evidence Preview" class="evidence-preview-img">
+            <button type="button" class="remove-preview-btn" onclick="document.getElementById('reportMedia').value=''; document.getElementById('imagePreviewContainer').style.display='none';">✕ Remove Photo</button>
+          </div>
+        </div>
+
+        <!-- Location with Suggestion Helpers -->
+        <div class="form-group">
+          <label for="location">Location details</label>
+          <input type="text" id="location" placeholder="e.g., Indrayani River, Alandi or Bhosari MIDC, Pune" required>
+          <div class="input-quick-tags">
+            <span>Quick add:</span>
+            <button type="button" class="tag-chip" onclick="document.getElementById('location').value='Indrayani River, Alandi'">Alandi</button>
+            <button type="button" class="tag-chip" onclick="document.getElementById('location').value='Bhosari Industrial Area, Pune'">Bhosari, Pune</button>
+            <button type="button" class="tag-chip" onclick="document.getElementById('location').value='Bund Garden, Mula-Mutha River, Pune'">Bund Garden, Pune</button>
+            <button type="button" class="tag-chip" onclick="document.getElementById('location').value='Dwarka Circle, Nashik'">Nashik</button>
+          </div>
+        </div>
+
+        <!-- Pollution Type -->
+        <div class="form-group">
+          <label for="pollutionType">Pollution Category</label>
+          <select id="pollutionType" required>
+            <option value="Water Pollution">💧 Water Pollution (Industrial effluent, river dumping)</option>
+            <option value="Air Pollution">🌫️ Air Pollution (Factory chimney emissions, smog)</option>
+            <option value="Plastic Waste">🗑️ Plastic Waste & Garbage Dumping</option>
+            <option value="Illegal Dumping">🏗️ Construction Debris & Chemical Dumping</option>
+            <option value="Noise Pollution">🔊 Severe Noise Pollution</option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label for="description">Incident Description & Impact</label>
+          <textarea id="description" placeholder="Describe what you observed, visible color, smell, frequency, or immediate hazard..." rows="5" required></textarea>
+        </div>
+
+        <!-- Anonymous Submission Toggle -->
+        <div class="toggle-box">
+          <div class="toggle-info">
+            <strong>Submit Anonymously</strong>
+            <p>Your name and email will be hidden from the public feed</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="anonymousCheckbox">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <button type="submit" class="submit-report">
+          🚀 Submit to Verification Queue
+        </button>
+      </form>
+
+      <div class="report-footer-nav">
+        <a href="feed.html" class="back-home">← Back to Community Feed</a>
+        <a href="map.html" class="back-home">View Pollution Map →</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

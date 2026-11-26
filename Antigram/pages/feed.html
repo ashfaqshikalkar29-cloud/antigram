@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigram | Community Action Feed</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="feed-page">
+
+  <!-- Left Navigation Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <a href="../index.html" class="logo">ANTIGRAM</a>
+      <span class="badge-eco">Climate Action</span>
+    </div>
+
+    <ul class="sidebar-nav">
+      <li><a href="../index.html" class="nav-item">🏠 Home</a></li>
+      <li class="active"><a href="feed.html" class="nav-item">📰 Community Feed</a></li>
+      <li><a href="chat.html" class="nav-item">💬 Civic Chat (Ghost Mode)</a></li>
+      <li><a href="report.html" class="nav-item">📸 Report Incident</a></li>
+      <li><a href="map.html" class="nav-item">🗺️ Pollution Map</a></li>
+      <li><a href="tracker.html" class="nav-item">📋 Action Tracker</a></li>
+      <li><a href="campaigns.html" class="nav-item">🌿 Campaigns</a></li>
+      <li><a href="profile.html" class="nav-item">👤 Profile</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <div id="sidebarUserSlot"></div>
+      <button onclick="logoutUser()" class="btn-logout-sidebar">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- Center Feed -->
+  <main class="main-feed">
+    <!-- Top Action Banner -->
+    <div class="feed-top-bar">
+      <div>
+        <h1>Community Verification Feed</h1>
+        <p class="feed-subtitle">Review and verify citizen pollution evidence before it is forwarded to authorities.</p>
+      </div>
+      <a href="report.html" class="cta-button btn-quick-report">+ New Report</a>
+    </div>
+
+    <!-- Search and Category Filters -->
+    <div class="feed-controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="feedSearchInput" placeholder="Search by location, keyword, or complaint ID...">
+      </div>
+
+      <div class="filter-chips">
+        <button class="feed-filter-btn active" data-category="all">All Incidents</button>
+        <button class="feed-filter-btn" data-category="water">💧 Water</button>
+        <button class="feed-filter-btn" data-category="air">🌫️ Air</button>
+        <button class="feed-filter-btn" data-category="waste">🗑️ Waste</button>
+        <button class="feed-filter-btn" data-category="noise">🔊 Noise</button>
+      </div>
+    </div>
+
+    <!-- Dynamic Container Populated by script.js -->
+    <div id="dynamicFeedContainer" class="feed-cards-list">
+      <!-- Fallback spinner/placeholder while script loads -->
+      <div class="loading-state">Loading verified community reports...</div>
+    </div>
+  </main>
+
+  <!-- Right Panel -->
+  <aside class="right-panel">
+    <!-- Stats Banner -->
+    <div class="trend-box stats-card">
+      <h3>🌍 Platform Impact</h3>
+      <div class="stat-row">
+        <span>Verified Cases</span>
+        <strong>142</strong>
+      </div>
+      <div class="stat-row">
+        <span>Forwarded to Gov</span>
+        <strong>38</strong>
+      </div>
+      <div class="stat-row">
+        <span>Active Citizens</span>
+        <strong>3,420</strong>
+      </div>
+    </div>
+
+    <!-- Trending Hotspots -->
+    <div class="trend-box">
+      <h3>🔥 Hotspot Areas</h3>
+      <div class="hotspot-item">
+        <span class="hotspot-name">🏭 Bhosari Industrial Belt</span>
+        <span class="hotspot-count">18 reports</span>
+      </div>
+      <div class="hotspot-item">
+        <span class="hotspot-name">🌊 Indrayani River Ghats</span>
+        <span class="hotspot-count">14 reports</span>
+      </div>
+      <div class="hotspot-item">
+        <span class="hotspot-name">🗑️ Nashik Dwarka Plot</span>
+        <span class="hotspot-count">9 reports</span>
+      </div>
+      <div class="hotspot-item">
+        <span class="hotspot-name">💧 Mula-Mutha Confluence</span>
+        <span class="hotspot-count">12 reports</span>
+      </div>
+    </div>
+
+    <!-- Government Escalation Queue -->
+    <div class="trend-box gov-queue-box">
+      <div class="gov-queue-header">
+        <h3>🏛️ Escalation Queue</h3>
+        <span class="queue-badge" id="govQueueCount">0</span>
+      </div>
+      <p class="gov-queue-desc">Cases with 100+ community votes ready for formal submission.</p>
+      <a href="tracker.html" class="btn-view-tracker">Open Tracker & Dispatch →</a>
+    </div>
+
+    <!-- Community Campaign Callout -->
+    <div class="trend-box campaign-callout-box">
+      <h3>🌿 Upcoming Drive</h3>
+      <strong>Clean Indrayani River Drive</strong>
+      <p>Nov 15, 2026 &bull; Alandi Ghat</p>
+      <a href="campaigns.html" class="campaign-link">Join 240+ Volunteers →</a>
+    </div>
+  </aside>
+
+</div>
+
+<!-- Mobile Bottom Navigation Bar -->
+<nav class="mobile-nav">
+  <a href="../index.html" class="mobile-nav-item">🏠<span>Home</span></a>
+  <a href="feed.html" class="mobile-nav-item active">📰<span>Feed</span></a>
+  <a href="report.html" class="mobile-nav-item">📸<span>Report</span></a>
+  <a href="map.html" class="mobile-nav-item">🗺️<span>Map</span></a>
+  <a href="tracker.html" class="mobile-nav-item">📋<span>Tracker</span></a>
+</nav>
+
+<script src="../js/script.js"></script>
+
+</body>
+</html>

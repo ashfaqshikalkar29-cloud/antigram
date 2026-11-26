@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigram | Login</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="auth-body">
+
+<div class="auth-wrapper">
+  <div class="auth-container">
+    <div class="auth-brand">
+      <a href="../index.html" class="logo">ANTIGRAM</a>
+      <span class="auth-pill">Citizen Login</span>
+    </div>
+
+    <h1>Welcome Back</h1>
+    <p>Sign in to verify environmental incidents, submit complaints, and track government action.</p>
+
+    <form id="loginForm" class="auth-form">
+      <div class="auth-input-group">
+        <label for="loginEmail">Email Address</label>
+        <input type="email" id="loginEmail" placeholder="e.g. ananya.eco@antigram.org" required>
+      </div>
+
+      <div class="auth-input-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required>
+      </div>
+
+      <button type="submit" class="btn-auth-submit">Login to Dashboard</button>
+    </form>
+
+    <!-- Quick Demo Accounts for Fast Testing -->
+    <div class="demo-login-box">
+      <span>Or quick test with demo persona:</span>
+      <div class="demo-buttons">
+        <button type="button" class="btn-demo" onclick="demoLoginAs('citizen')">👤 Test as Citizen</button>
+        <button type="button" class="btn-demo" onclick="demoLoginAs('validator')">🔬 Test as Validator</button>
+      </div>
+    </div>
+
+    <div class="auth-footer">
+      <p>
+        Don't have an account?
+        <a href="signup.html" class="auth-link">Create Account</a>
+      </p>
+      <a href="../index.html" class="back-home">← Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<script src="../js/script.js"></script>
+
+</body>
+</html>
